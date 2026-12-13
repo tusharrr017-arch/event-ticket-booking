@@ -87,6 +87,11 @@ export function createEventService(events: EventRepository = eventRepository) {
       return toPublicEvent(await events.update(id, input));
     },
 
+    async addSeats(id: number, seats: number): Promise<PublicEvent> {
+      await getOrThrow(id);
+      return toPublicEvent(await events.update(id, { seatsAvailable: { increment: seats } }));
+    },
+
     async remove(id: number): Promise<void> {
       await getOrThrow(id);
       await events.delete(id);
