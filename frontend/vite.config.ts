@@ -10,5 +10,7 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/test/setup.ts',
     css: false,
+    // Reset mock call history before each test so tests never see each other's calls.
+    clearMocks: true,
   },
 });
