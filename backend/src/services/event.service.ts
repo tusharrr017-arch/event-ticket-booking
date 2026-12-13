@@ -55,11 +55,20 @@ export function createEventService(events: EventRepository = eventRepository) {
 
     async search(filters: SearchEventsInput, now: Date = new Date()): Promise<PublicEvent[]> {
       // Search only ever returns upcoming events.
-      const where: Prisma.EventWhereInput = { startsAt: { gt: now } };
+      const startsAt: Prisma.DateTimeFilter = { gt: now };
+      const where: Prisma.EventWhereInput = { startsAt };
 
       if (filters.name) where.name = { contains: filters.name, mode: 'insensitive' };
       if (filters.venue) where.venue = { contains: filters.venue, mode: 'insensitive' };
       if (filters.category) where.category = filters.category;
+
+      if (filters.from !== undefined) startsAt.gte = filters.from;
+      if (filters.to !== undefined) startsAt.lte = filters.to;
+
+      // Checked against undefined so that a price bound of 0 still applies.
+      if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
+        where.price = { gte: filters.minPrice, lte: filters.maxPrice };
+      }
 
       const matches = await events.findMany(where);
       return matches.map(toPublicEvent);
