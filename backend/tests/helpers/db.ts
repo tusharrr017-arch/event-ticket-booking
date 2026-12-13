@@ -1,11 +1,9 @@
 import prisma from '../../src/db/prisma';
 
-// Clears every table between tests so each test is independent.
-// Children first, so foreign keys are never violated.
+// Empties every table between tests so each test is independent.
+// One TRUNCATE is far faster than several deletes against a remote database.
 export async function resetDatabase(): Promise<void> {
-  await prisma.booking.deleteMany();
-  await prisma.event.deleteMany();
-  await prisma.user.deleteMany();
+  await prisma.$executeRawUnsafe('TRUNCATE TABLE "Booking", "Event", "User" RESTART IDENTITY CASCADE');
 }
 
 export async function disconnectDatabase(): Promise<void> {
