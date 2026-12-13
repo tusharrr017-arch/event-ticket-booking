@@ -1,6 +1,7 @@
 import { Event } from '@prisma/client';
 import { AppError } from '../utils/AppError';
-import { CreateEventInput, UpdateEventInput } from '../validation/event.schemas';
+import { Prisma } from '@prisma/client';
+import { CreateEventInput, SearchEventsInput, UpdateEventInput } from '../validation/event.schemas';
 import { eventRepository, EventRepository } from '../repositories/event.repository';
 
 export interface PublicEvent {
@@ -50,6 +51,18 @@ export function createEventService(events: EventRepository = eventRepository) {
     async listUpcoming(now: Date = new Date()): Promise<PublicEvent[]> {
       const upcoming = await events.findMany({ startsAt: { gt: now } });
       return upcoming.map(toPublicEvent);
+    },
+
+    async search(filters: SearchEventsInput, now: Date = new Date()): Promise<PublicEvent[]> {
+      // Search only ever returns upcoming events.
+      const where: Prisma.EventWhereInput = { startsAt: { gt: now } };
+
+      if (filters.name) where.name = { contains: filters.name, mode: 'insensitive' };
+      if (filters.venue) where.venue = { contains: filters.venue, mode: 'insensitive' };
+      if (filters.category) where.category = filters.category;
+
+      const matches = await events.findMany(where);
+      return matches.map(toPublicEvent);
     },
 
     async create(input: CreateEventInput): Promise<PublicEvent> {

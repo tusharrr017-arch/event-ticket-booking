@@ -9,6 +9,7 @@ const router = Router();
 router.use(requireAuth);
 
 router.get('/', asyncHandler(eventController.list));
+router.get('/search', asyncHandler(eventController.search));
 router.post('/', requireAdmin, asyncHandler(eventController.create));
 router.put('/:id', requireAdmin, asyncHandler(eventController.update));
 router.delete('/:id', requireAdmin, asyncHandler(eventController.remove));

@@ -1,11 +1,16 @@
 import { Request, Response } from 'express';
-import { createEventSchema, updateEventSchema } from '../validation/event.schemas';
+import { createEventSchema, searchEventsSchema, updateEventSchema } from '../validation/event.schemas';
 import { eventService } from '../services/event.service';
 
 const idParam = (req: Request) => Number(req.params.id);
 
 export async function list(_req: Request, res: Response) {
   const events = await eventService.listUpcoming();
+  res.json({ events });
+}
+
+export async function search(req: Request, res: Response) {
+  const events = await eventService.search(searchEventsSchema.parse(req.query));
   res.json({ events });
 }
 

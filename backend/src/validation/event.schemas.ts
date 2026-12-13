@@ -19,3 +19,16 @@ export const updateEventSchema = z.object(eventFields).partial();
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+
+// Query-string values arrive as strings, so numbers and dates are coerced.
+export const searchEventsSchema = z.object({
+  name: z.string().trim().optional(),
+  venue: z.string().trim().optional(),
+  category: eventFields.category.optional(),
+  from: z.coerce.date({ errorMap: () => ({ message: '"from" must be a valid date' }) }).optional(),
+  to: z.coerce.date({ errorMap: () => ({ message: '"to" must be a valid date' }) }).optional(),
+  minPrice: z.coerce.number({ invalid_type_error: 'minPrice must be a number' }).nonnegative().optional(),
+  maxPrice: z.coerce.number({ invalid_type_error: 'maxPrice must be a number' }).nonnegative().optional(),
+});
+
+export type SearchEventsInput = z.infer<typeof searchEventsSchema>;
