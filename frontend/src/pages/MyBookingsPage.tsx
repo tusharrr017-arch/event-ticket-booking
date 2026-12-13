@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import type { Booking } from '../api/types';
 import { categoryStub, formatDateTime, formatPrice, hasStarted, ticketDate } from '../lib/format';
 import { FormError } from '../components/AuthCard';
+import { BookingSkeleton } from '../components/Skeletons';
 
 function BookingRow({ booking, onCancel }: { booking: Booking; onCancel: (id: number) => Promise<void> }) {
   const [confirming, setConfirming] = useState(false);
@@ -106,7 +107,12 @@ export function MyBookingsPage() {
       </div>
 
       {bookings === null ? (
-        <p className="mt-8 text-muted">Loading your bookings…</p>
+        <div className="mt-4 space-y-3" aria-busy="true">
+          <span className="sr-only">Loading bookings</span>
+          {Array.from({ length: 3 }, (_, i) => (
+            <BookingSkeleton key={i} />
+          ))}
+        </div>
       ) : bookings.length === 0 ? (
         <div className="mt-8 rounded-xl border border-dashed border-line bg-white/60 p-10 text-center">
           <p className="font-display text-xl font-bold">No bookings yet.</p>

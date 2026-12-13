@@ -16,6 +16,7 @@ export default {
         theatre: '#E39A1C',
       },
       keyframes: {
+        shimmer: { from: { backgroundPosition: '200% 0' }, to: { backgroundPosition: '-200% 0' } },
         slidein: { from: { transform: 'translateX(24px)', opacity: '0' }, to: { transform: 'translateX(0)', opacity: '1' } },
       },
       fontFamily: {

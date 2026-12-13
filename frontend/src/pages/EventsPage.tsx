@@ -6,6 +6,7 @@ import { EventTicket } from '../components/EventTicket';
 import { EventFilters } from '../components/EventFilters';
 import { BookingPanel } from '../components/BookingPanel';
 import { FormError } from '../components/AuthCard';
+import { TicketSkeleton } from '../components/Skeletons';
 
 export function EventsPage() {
   const [events, setEvents] = useState<EventItem[] | null>(null);
@@ -57,7 +58,12 @@ export function EventsPage() {
       </div>
 
       {events === null ? (
-        <p className="mt-10 text-muted">Loading events…</p>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2" aria-busy="true">
+          <span className="sr-only">Loading events</span>
+          {Array.from({ length: 4 }, (_, i) => (
+            <TicketSkeleton key={i} />
+          ))}
+        </div>
       ) : events.length === 0 ? (
         <div className="mt-10 rounded-xl border border-dashed border-line p-10 text-center">
           <p className="font-display text-xl font-bold">No events match those filters.</p>

@@ -40,6 +40,20 @@
   }
 }
 
+/* Placeholder bar with a slow left-to-right sweep while content loads. */
+.skeleton {
+  background-color: #EEEBF6;
+  background-image: linear-gradient(90deg, #EEEBF6 0%, #F8F6FC 50%, #EEEBF6 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
 /* The tear line between a ticket's stub and its body. */
 .perforation {
   background-image: radial-gradient(circle, theme('colors.paper') 3px, transparent 3.5px);
