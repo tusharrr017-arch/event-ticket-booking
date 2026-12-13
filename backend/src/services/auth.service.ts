@@ -1,7 +1,8 @@
 import bcrypt from 'bcryptjs';
 import { User } from '@prisma/client';
 import { AppError } from '../utils/AppError';
-import { RegisterInput } from '../validation/auth.schemas';
+import { signToken } from '../utils/token';
+import { LoginInput, RegisterInput } from '../validation/auth.schemas';
 import { userRepository, UserRepository } from '../repositories/user.repository';
 
 const SALT_ROUNDS = 10;
@@ -25,6 +26,20 @@ export function createAuthService(users: UserRepository = userRepository) {
       // Role is never taken from the request: self-registration is always USER.
       const user = await users.create({ name: input.name, email: input.email, passwordHash });
       return toPublicUser(user);
+    },
+
+    async login(input: LoginInput): Promise<{ token: string; user: PublicUser }> {
+      const user = await users.findByEmail(input.email);
+      const passwordMatches = user ? await bcrypt.compare(input.password, user.passwordHash) : false;
+
+      // Same error for unknown email and wrong password, so callers
+      // cannot discover which emails are registered.
+      if (!user || !passwordMatches) {
+        throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
+      }
+
+      const token = signToken({ userId: user.id, role: user.role });
+      return { token, user: toPublicUser(user) };
     },
   };
 }
