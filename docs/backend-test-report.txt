@@ -1,0 +1,52 @@
+> event-ticket-booking-backend@1.0.0 test:coverage
+> jest --runInBand --coverage
+
+PASS tests/bookings.test.ts (88.007 s)
+PASS tests/events.crud.test.ts (27.125 s)
+PASS tests/events.search.test.ts (9.921 s)
+PASS tests/auth.login.test.ts (9.378 s)
+PASS tests/auth.register.test.ts (7.465 s)
+PASS tests/auth.middleware.test.ts
+PASS tests/health.test.ts
+------------------------|---------|----------|---------|---------|-------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------------|---------|----------|---------|---------|-------------------
+All files               |   97.94 |    86.27 |   98.43 |   98.56 |                   
+ src                    |     100 |      100 |     100 |     100 |                   
+  app.ts                |     100 |      100 |     100 |     100 |                   
+ src/controllers        |     100 |      100 |     100 |     100 |                   
+  auth.controller.ts    |     100 |      100 |     100 |     100 |                   
+  booking.controller.ts |     100 |      100 |     100 |     100 |                   
+  event.controller.ts   |     100 |      100 |     100 |     100 |                   
+ src/db                 |     100 |      100 |     100 |     100 |                   
+  prisma.ts             |     100 |      100 |     100 |     100 |                   
+ src/middleware         |   91.66 |     87.5 |     100 |   91.66 |                   
+  auth.ts               |     100 |      100 |     100 |     100 |                   
+  errorHandler.ts       |      80 |       75 |     100 |      80 | 24-25             
+ src/repositories       |   96.66 |       50 |     100 |     100 |                   
+  booking.repository.ts |   94.44 |       50 |     100 |     100 | 63                
+  event.repository.ts   |     100 |      100 |     100 |     100 |                   
+  user.repository.ts    |     100 |      100 |     100 |     100 |                   
+ src/routes             |     100 |      100 |     100 |     100 |                   
+  auth.routes.ts        |     100 |      100 |     100 |     100 |                   
+  booking.routes.ts     |     100 |      100 |     100 |     100 |                   
+  event.routes.ts       |     100 |      100 |     100 |     100 |                   
+ src/services           |   99.01 |       90 |     100 |     100 |                   
+  auth.service.ts       |     100 |      100 |     100 |     100 |                   
+  booking.service.ts    |   97.36 |       80 |     100 |     100 | 48,58,71          
+  event.service.ts      |     100 |    94.44 |     100 |     100 | 34                
+ src/utils              |      95 |        0 |     100 |      95 |                   
+  AppError.ts           |     100 |      100 |     100 |     100 |                   
+  asyncHandler.ts       |     100 |      100 |     100 |     100 |                   
+  token.ts              |    90.9 |        0 |     100 |    90.9 | 14                
+ src/validation         |   94.44 |      100 |      80 |   94.44 |                   
+  auth.schemas.ts       |     100 |      100 |     100 |     100 |                   
+  booking.schemas.ts    |     100 |      100 |     100 |     100 |                   
+  event.schemas.ts      |      90 |      100 |      75 |      90 | 29                
+------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 7 passed, 7 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        144.601 s, estimated 202 s
+Ran all test suites.

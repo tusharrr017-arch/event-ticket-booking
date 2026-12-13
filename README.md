@@ -107,7 +107,12 @@ cd frontend && npm test            # or npm run test:coverage
 
 The backend suite resets the test database before the run and empties every table before each test, so tests are independent. Because the test database is remote, the suite takes a couple of minutes; a local PostgreSQL makes it much faster.
 
-Test reports: [backend](docs/backend-test-report.txt) · [frontend](docs/frontend-test-report.txt)
+| Suite | Tests | Statements | Branches | Lines |
+|---|---|---|---|---|
+| Backend (Jest + Supertest) | 78 passed | 97.9% | 86.3% | 98.6% |
+| Frontend (Vitest + RTL) | 37 passed | 84.0% | 88.8% | 84.0% |
+
+Full reports: [backend](docs/backend-test-report.txt), [frontend](docs/frontend-test-report.txt)
 
 ## API
 
