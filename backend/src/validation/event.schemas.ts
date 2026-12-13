@@ -1,0 +1,21 @@
+import { z } from 'zod';
+
+export const CATEGORIES = ['concert', 'conference', 'sports', 'theatre'] as const;
+
+const eventFields = {
+  code: z.string().trim().min(1, 'Event code is required'),
+  name: z.string().trim().min(1, 'Name is required'),
+  venue: z.string().trim().min(1, 'Venue is required'),
+  category: z.enum(CATEGORIES, { errorMap: () => ({ message: `Category must be one of: ${CATEGORIES.join(', ')}` }) }),
+  startsAt: z.coerce.date({ errorMap: () => ({ message: 'A valid date and time is required' }) }),
+  price: z.number().nonnegative('Price cannot be negative'),
+  seatsAvailable: z.number().int('Seats must be a whole number').nonnegative('Seats cannot be negative'),
+};
+
+export const createEventSchema = z.object(eventFields);
+
+// Every field is optional on update, but any field that is sent must be valid.
+export const updateEventSchema = z.object(eventFields).partial();
+
+export type CreateEventInput = z.infer<typeof createEventSchema>;
+export type UpdateEventInput = z.infer<typeof updateEventSchema>;
