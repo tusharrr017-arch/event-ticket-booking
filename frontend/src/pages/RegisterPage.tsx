@@ -35,7 +35,7 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthCard title="Create your account" subtitle="It takes less than a minute.">
+    <AuthCard title="Create an account" subtitle="You will be booking in under a minute.">
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div>
           <label htmlFor="name" className="label">Name</label>
@@ -54,8 +54,8 @@ export function RegisterPage() {
           {submitting ? 'Creating account…' : 'Create account'}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-400">
-        Already registered? <Link to="/login" className="font-medium text-amber-400 hover:underline">Log in</Link>
+      <p className="mt-6 text-center text-sm text-muted">
+        Already registered? <Link to="/login" className="font-medium text-action hover:underline">Log in</Link>
       </p>
     </AuthCard>
   );

@@ -26,7 +26,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthCard title="Welcome back" subtitle="Log in to book your next show.">
+    <AuthCard title="Log in" subtitle="Good to see you again.">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="email" className="label">Email</label>
@@ -41,8 +41,8 @@ export function LoginPage() {
           {submitting ? 'Logging in…' : 'Log in'}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-400">
-        New here? <Link to="/register" className="font-medium text-amber-400 hover:underline">Create an account</Link>
+      <p className="mt-6 text-center text-sm text-muted">
+        New here? <Link to="/register" className="font-medium text-action hover:underline">Create an account</Link>
       </p>
     </AuthCard>
   );

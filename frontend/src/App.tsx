@@ -4,6 +4,8 @@ import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { EventsPage } from './pages/EventsPage';
+import { MyBookingsPage } from './pages/MyBookingsPage';
 
 export default function App() {
   return (
@@ -19,7 +21,8 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route path="/" element={<p className="text-slate-400">Events are coming next.</p>} />
+            <Route path="/" element={<EventsPage />} />
+            <Route path="/bookings" element={<MyBookingsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

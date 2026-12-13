@@ -1,29 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+    /* Tinted paper: a soft violet wash from the top-left plus a faint dot grid for texture. */
+    background-image:
+      radial-gradient(ellipse at top left, #E9E2FF 0%, transparent 55%),
+      radial-gradient(circle, rgba(28, 27, 46, 0.03) 1px, transparent 1.5px);
+    background-size: 100% 100%, 24px 24px;
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-action ring-offset-2 ring-offset-ground;
+  }
+}
+
 @layer components {
   .input {
-    @apply w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30;
+    @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm text-ink placeholder-muted/70 transition focus:border-action focus:ring-2 focus:ring-action/20 focus:outline-none;
   }
   .label {
-    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-slate-400;
+    @apply mb-1.5 block text-sm font-medium text-ink;
   }
   .btn {
-    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:bg-line disabled:text-muted;
   }
   .btn-primary {
-    @apply btn bg-amber-400 text-slate-950 hover:bg-amber-300;
+    @apply btn bg-action text-white hover:bg-action-hover disabled:border disabled:border-line disabled:bg-transparent disabled:font-medium disabled:text-muted;
   }
-  .btn-ghost {
-    @apply btn border border-slate-700 text-slate-200 hover:border-slate-500 hover:bg-slate-800;
+  .btn-quiet {
+    @apply btn border border-line bg-white text-ink hover:border-ink;
   }
   .btn-danger {
-    @apply btn border border-rose-500/40 text-rose-300 hover:bg-rose-500/10;
+    @apply btn border border-line bg-white text-ink hover:border-ink;
   }
-  .card {
-    @apply rounded-2xl border border-slate-800 bg-slate-900/60 p-5;
+}
+
+/* The tear line between a ticket's stub and its body. */
+.perforation {
+  background-image: radial-gradient(circle, theme('colors.paper') 3px, transparent 3.5px);
+  background-size: 8px 14px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

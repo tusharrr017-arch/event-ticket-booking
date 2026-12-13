@@ -2,35 +2,37 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded-lg px-3 py-1.5 text-sm font-medium transition ${
-    isActive ? 'bg-slate-800 text-amber-400' : 'text-slate-300 hover:text-white'
+  `border-b-2 py-1 text-sm font-medium transition ${
+    isActive ? 'border-action text-ink' : 'border-transparent text-muted hover:text-ink'
   }`;
 
 export function Layout() {
   const { user, isAdmin, logout } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <NavLink to="/" className="font-display text-2xl font-bold tracking-tight text-amber-400">
-            show<span className="text-slate-100">time</span>
+    <div className="min-h-screen">
+      <header className="border-b border-line bg-ground">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-10 gap-y-3 px-5 py-4">
+          <NavLink to="/" className="font-display text-2xl font-extrabold tracking-tight">
+            showtime
           </NavLink>
-          <nav className="flex items-center gap-1">
+          <nav className="flex items-center gap-6">
             <NavLink to="/" end className={linkClass}>Events</NavLink>
-            <NavLink to="/bookings" className={linkClass}>My Bookings</NavLink>
-            {isAdmin && <NavLink to="/admin" className={linkClass}>Admin</NavLink>}
+            <NavLink to="/bookings" className={linkClass}>My bookings</NavLink>
+            {isAdmin && <NavLink to="/admin" className={linkClass}>Manage events</NavLink>}
           </nav>
-          <div className="flex items-center gap-3 text-sm">
-            <span className="hidden text-slate-400 sm:inline">
+          <div className="ml-auto flex items-center gap-4 text-sm">
+            <span className="hidden text-muted sm:inline">
               {user?.name}
-              {isAdmin && <span className="ml-2 rounded bg-amber-400/15 px-1.5 py-0.5 text-xs text-amber-300">admin</span>}
+              {isAdmin && ' (admin)'}
             </span>
-            <button onClick={logout} className="btn-ghost px-3 py-1.5">Log out</button>
+            <button onClick={logout} className="font-medium text-ink underline-offset-4 hover:underline">
+              Log out
+            </button>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto max-w-5xl px-5 py-10">
         <Outlet />
       </main>
     </div>
