@@ -148,12 +148,12 @@ I drove the project and reviewed everything. Claude drafted most of the code and
 - **Stack:** Node/TypeScript/Express/Prisma on the backend, React on the front. Chosen to match my existing experience so I could review the output rather than trust it.
 - **Architecture:** the layered route → controller → service → repository split, with injectable repositories so services are testable in isolation.
 - **Database:** switched off SQLite to PostgreSQL on Neon once deployment became a goal. Set up the Neon project and both databases myself.
-- **Design:** rejected the first generic dark-slate UI and specified the replacement in detail — paper palette, ticket-stub cards, perforation, category colours, action colour, price formatting, density. Several rounds of correction before it was right.
+- **Design:** rejected the first generic dark-slate UI and specified the replacement in detail - paper palette, ticket-stub cards, perforation, category colours, action colour, price formatting, density. Several rounds of correction before it was right.
 - **Seed data:** dated 30–90 days out so the demo does not rot, with the sold-out and 3-seats-left cases placed first so they are visible.
 - **What I wrote myself:** the repository, git setup, the Neon databases, the first commit.
 
 ### What Claude drafted
-The failing tests, then the implementation, for nearly every step — plus the README.
+The failing tests, then the implementation, for nearly every step - plus the README.
 
 ### What it took to keep it honest
 - Every red step was run and observed before the implementation existed. The commit history shows the order.
@@ -162,11 +162,11 @@ The failing tests, then the implementation, for nearly every step — plus the R
 - Concurrency is the case worth naming: the seat update is one conditional `UPDATE ... WHERE seatsAvailable >= tickets` inside a transaction, and it is covered by a test that fires ten simultaneous bookings at five seats.
 
 ### Attribution
-The kata asks for a `Co-authored-by` trailer on every commit where AI helped. Some commits are missing it — mostly implementation commits, and a few that bundled several steps together:
+The kata asks for a `Co-authored-by` trailer on every commit where AI helped. Some commits are missing it - mostly implementation commits, and a few that bundled several steps together:
 
 `314880f`, `6197939`, `d931452`, `90cd4b9`, `4ddbe43`, `019d2c3`, `461d500`, `16f8d5e`, `7b8ebcf`
 
 The chat in `prompts/` is the accurate record of who wrote what.
 
 ### Reflection
-Using AI this heavily moved the work from typing to judging, and judging turned out to be the harder skill. The failure modes were not syntax: they were a UI that looked like every other generated app, a concurrency bug that only appeared under real network latency, and tests that passed in isolation and failed in sequence. Catching those needed a review loop and a working knowledge of what the code was meant to do. The part I would do differently is commit granularity — several steps went in together, which makes the history less useful as a record than it should be.
+Using AI this heavily moved the work from typing to judging, and judging turned out to be the harder skill. The failure modes were not syntax: they were a UI that looked like every other generated app, a concurrency bug that only appeared under real network latency, and tests that passed in isolation and failed in sequence. Catching those needed a review loop and a working knowledge of what the code was meant to do. The part I would do differently is commit granularity - several steps went in together, which makes the history less useful as a record than it should be.
