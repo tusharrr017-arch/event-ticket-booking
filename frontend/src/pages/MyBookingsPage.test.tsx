@@ -46,6 +46,15 @@ describe('MyBookingsPage', () => {
     expect(within(await rowFor('IPL Final')).getByText('Cancelled')).toBeInTheDocument();
   });
 
+  it('shows placeholder rows, marked busy, while bookings load', async () => {
+    vi.mocked(api.myBookings).mockReturnValue(new Promise(() => {}));
+    renderWithProviders(<MyBookingsPage />);
+
+    const placeholder = screen.getByText('Loading bookings').closest('[aria-busy]');
+    expect(placeholder).toHaveAttribute('aria-busy', 'true');
+    expect(placeholder!.querySelectorAll('[data-skeleton="booking"]').length).toBeGreaterThan(0);
+  });
+
   it('offers Cancel only on confirmed bookings for events that have not started', async () => {
     renderWithProviders(<MyBookingsPage />);
 

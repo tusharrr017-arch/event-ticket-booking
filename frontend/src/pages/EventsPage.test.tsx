@@ -31,6 +31,15 @@ describe('EventsPage', () => {
     expect(screen.getByRole('heading', { name: 'IPL Final' })).toBeInTheDocument();
   });
 
+  it('shows placeholder tickets, marked busy, while events load', async () => {
+    vi.mocked(api.listEvents).mockReturnValue(new Promise(() => {}));
+    renderWithProviders(<EventsPage />);
+
+    const placeholder = screen.getByText('Loading events').closest('[aria-busy]');
+    expect(placeholder).toHaveAttribute('aria-busy', 'true');
+    expect(placeholder!.querySelectorAll('[data-skeleton="ticket"]')).toHaveLength(4);
+  });
+
   it('searches with the chosen filters and shows the results', async () => {
     vi.mocked(api.searchEvents).mockResolvedValue([ipl]);
     renderWithProviders(<EventsPage />);
