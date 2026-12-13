@@ -4,6 +4,7 @@ import type { EventInput, EventItem } from '../api/types';
 import { categoryLabel, categoryStub, formatDateTime, formatPrice } from '../lib/format';
 import { EventForm } from '../components/EventForm';
 import { FormError } from '../components/AuthCard';
+import { AdminRowSkeleton } from '../components/Skeletons';
 
 type Editing = { mode: 'create' } | { mode: 'edit'; event: EventItem } | null;
 
@@ -30,9 +31,9 @@ function AdminRow({
   }
 
   return (
-    <li className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 px-5 py-4 md:flex md:items-center md:gap-x-6">
       <span className={`h-10 w-1.5 shrink-0 rounded-full ${categoryStub[event.category]}`} aria-hidden="true" />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 md:flex-1">
         <h3 className="font-display text-lg font-bold leading-tight">{event.name}</h3>
         <p className="truncate text-sm text-muted">
           <span className="font-medium text-ink">{event.code}</span>
@@ -40,12 +41,12 @@ function AdminRow({
           {categoryLabel(event.category)}, {event.venue}, {formatDateTime(event.startsAt)}
         </p>
       </div>
-      <div className="text-sm">
+      <div className="text-right text-sm md:text-left">
         <p className="font-bold">{formatPrice(event.price)}</p>
         <p className="text-muted">{event.seatsAvailable} seats</p>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="col-span-3 flex flex-wrap items-center gap-2 md:col-span-1">
         {addingSeats ? (
           <form onSubmit={submitSeats} className="flex items-center gap-2">
             <label htmlFor={`seats-${event.id}`} className="sr-only">Seats to add</label>
@@ -143,7 +144,15 @@ export function AdminPage() {
       </div>
 
       {events === null ? (
-        <p className="mt-8 text-muted">Loading events…</p>
+        <ul
+          aria-busy="true"
+          className="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-white shadow-[0_4px_14px_-6px_rgba(28,27,46,0.15)]"
+        >
+          <li className="sr-only">Loading events</li>
+          {Array.from({ length: 5 }, (_, i) => (
+            <AdminRowSkeleton key={i} />
+          ))}
+        </ul>
       ) : events.length === 0 ? (
         <div className="mt-8 rounded-xl border border-dashed border-line bg-white/60 p-10 text-center">
           <p className="font-display text-xl font-bold">No upcoming events.</p>

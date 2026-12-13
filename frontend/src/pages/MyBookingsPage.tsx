@@ -35,8 +35,8 @@ function BookingRow({ booking, onCancel }: { booking: Booking; onCancel: (id: nu
         <span className="mt-1 font-display text-sm font-bold leading-none">{month}</span>
       </div>
       <div className="perforation w-3 shrink-0 bg-white" aria-hidden="true" />
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
-        <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:gap-6">
+        <div className="min-w-0 md:flex-1">
           <h3 className={`font-display text-lg font-bold leading-tight ${isCancelled ? 'line-through decoration-1' : ''}`}>
             {event.name}
           </h3>
@@ -44,6 +44,7 @@ function BookingRow({ booking, onCancel }: { booking: Booking; onCancel: (id: nu
             {event.venue}, {formatDateTime(event.startsAt)}
           </p>
         </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <div className="text-sm">
           <p className="font-display text-lg font-bold">{formatPrice(booking.totalPrice)}</p>
           <p className="text-muted">
@@ -68,6 +69,7 @@ function BookingRow({ booking, onCancel }: { booking: Booking; onCancel: (id: nu
               Cancel booking
             </button>
           ))}
+        </div>
       </div>
     </article>
   );

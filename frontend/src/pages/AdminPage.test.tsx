@@ -57,6 +57,15 @@ describe('AdminPage', () => {
     expect(await rowFor('IPL Final')).toBeInTheDocument();
   });
 
+  it('shows placeholder rows, marked busy, while events load', async () => {
+    vi.mocked(api.listEvents).mockReturnValue(new Promise(() => {}));
+    renderWithProviders(<AdminPage />);
+
+    const placeholder = screen.getByText('Loading events').closest('[aria-busy]');
+    expect(placeholder).toHaveAttribute('aria-busy', 'true');
+    expect(placeholder!.querySelectorAll('[data-skeleton="admin-row"]').length).toBeGreaterThan(0);
+  });
+
   it('creates an event with correctly typed values', async () => {
     const created = makeEvent({ id: 3, code: 'THEA-009', name: 'Hamlet Tonight', category: 'theatre' });
     vi.mocked(api.createEvent).mockResolvedValue(created);
