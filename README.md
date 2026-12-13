@@ -2,6 +2,18 @@
 
 A full-stack app for browsing and booking tickets to concerts, conferences, sports and theatre. Users register, search upcoming events, book tickets and cancel bookings; admins manage events and seats. Built test-first for the Incubyte TDD kata.
 
+## Live demo
+
+- **App:** https://event-ticket-booking-frontend-e284.onrender.com/
+- **API health check:** https://event-ticket-booking-0dwq.onrender.com/api/health
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | admin123 |
+| User | user@example.com | user123 |
+
+Both run on Render's free tier, which sleeps after about 15 minutes idle; the first request can take 30 to 50 seconds while the API wakes up.
+
 ![Events page](docs/screenshots/events.png)
 
 ## Features
@@ -113,6 +125,14 @@ The backend suite resets the test database before the run and empties every tabl
 | Frontend (Vitest + RTL) | 37 passed | 84.0% | 88.8% | 84.0% |
 
 Full reports: [backend](docs/backend-test-report.txt), [frontend](docs/frontend-test-report.txt)
+
+## Deployment
+
+| Part | Platform | Settings |
+|---|---|---|
+| API | Render Web Service | Root `backend`; build `npm install --include=dev && npx prisma generate && npm run build`; start `npx prisma migrate deploy && npm start`; env `DATABASE_URL`, `JWT_SECRET`, `NODE_VERSION=20` |
+| Frontend | Render Static Site | Root `frontend`; build `npm install && npm run build`; publish `dist`; env `VITE_API_URL`; rewrite `/*` to `/index.html` so client-side routes survive a refresh |
+| Database | Neon PostgreSQL | Separate databases for the app and for tests |
 
 ## API
 
